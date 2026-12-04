@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorridos · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Recorridos</h1>
+<p>Historial de viajes del vehículo elegido, por día o por rango.</p>
+<h2>Qué ve el usuario</h2>
+<ul><li><strong>Calendario de días</strong> arriba (los días con actividad tienen un punto). Modo <strong>Día</strong> o <strong>Rango</strong> (hasta 7 días).</li><li><strong>Resumen:</strong> km, tiempo en marcha, viajes, velocidad máxima.</li><li><strong>Mapa</strong> con los viajes del día. Al tocar un viaje se reproduce:</li><li><strong>Play / pausa</strong> y velocidades <strong>1x, 2x, 4x y 8x</strong>. A 1x cada segundo son 10 segundos reales (un viaje de 5 min dura 30 s); parte en 1x.</li><li><strong>Gráfico de velocidad</strong> con la línea del límite y los tramos de exceso en ámbar; tocarlo salta a ese momento.</li><li>Línea de tiempo arrastrable.</li><li><strong>Lista de viajes</strong> con hora, origen, destino, duración, km y "Máx. N km/h" si hubo exceso.</li><li><strong>Compartir en PDF.</strong></li><li><strong>Historial según el plan:</strong> 15 días (Basic y Seguimiento Activo), 30 (Lite), 90 (Antirrobo). Más atrás aparece "¿Necesitas ver más de N días?" con el plan que guarda más.</li></ul>
+<h2>Dónde está</h2>
+<div class="table"><table><thead><tr><th>Qué</th><th>Archivo</th></tr></thead><tbody><tr><td>Pantalla</td><td><code>src/app/(tabs)/trips.tsx</code></td></tr><tr><td>Calendario</td><td><code>src/features/trips/DateStrip.tsx</code></td></tr><tr><td>Mapa del viaje</td><td><code>src/features/trips/TripMap.tsx</code></td></tr><tr><td>Reproductor</td><td><code>src/features/trips/usePlayback.ts</code> (<code>BASE_SPEEDUP</code>)</td></tr><tr><td>Gráfico de velocidad</td><td><code>src/features/trips/SpeedChart.tsx</code>, <code>src/lib/speedProfile.ts</code></td></tr><tr><td>PDF</td><td><code>src/features/trips/exportTrip.ts</code></td></tr></tbody></table></div>
+<h2>Depende del backend</h2>
+<ul><li><code>GET /vehicles/:id/activity-days</code> y <code>GET /vehicles/:id/trips</code> (con <code>path</code>, <code>pathTimes</code> y <code>pathSpeeds</code> por punto y los eventos del viaje), sin días más antiguos que el historial del plan.</li></ul>
+<h2>Pendiente</h2>
+<ul><li>Barras de km por día de la semana.</li></ul></main></body></html>

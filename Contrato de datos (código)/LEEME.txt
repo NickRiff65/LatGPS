@@ -1,0 +1,11 @@
+Archivos que definen lo que la app espera del servidor (copias del repositorio).
+
+types.ts                   Tipos de cada respuesta (fuente de verdad)  (src/services/api/types.ts)
+client.ts                  Interfaz ApiClient: todo lo que la app pide  (src/services/api/client.ts)
+httpAdapter.ts             Cliente REST + WebSocket para su servidor  (src/services/api/httpAdapter.ts)
+mockAdapter.ts             Comportamiento de referencia (datos simulados)  (src/services/api/mockAdapter.ts)
+gpscontrolAdapter.ts       Prueba real con GPSCONTROL (login)  (src/services/api/gpscontrolAdapter.ts)
+phoneTelemetry.tsx         Teléfono como GPS: envío a /mobile/telemetry  (src/features/gpscontrol/phoneTelemetry.tsx)
+notificationCatalog.ts     Textos, canales y botones de cada notificación push  (src/features/alerts/notificationCatalog.ts)
+README.md                  README de la app (sección 4: endpoints necesarios)  (README.md)
+env.example.txt            Variables para conectar la app a su servidor (copia de .env.example, sin claves)

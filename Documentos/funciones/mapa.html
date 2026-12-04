@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa (pestaña principal) · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Mapa (pestaña principal)</h1>
+<p>Pantalla de inicio: los vehículos y la familia en el mismo mapa, con la hoja del vehículo elegido abajo.</p>
+<h2>Qué ve el usuario</h2>
+<ul><li><strong>Arriba:</strong> logo, selector de vehículo (lista desplegable), filtros <strong>Todo · Vehículos · Familia</strong> y la barra <strong>"¿A dónde vas?"</strong> (abre la navegación). En escritorio, en vez de la barra hay un botón de ruta.</li><li><strong>Botones laterales:</strong> centrar en el vehículo, mi ubicación y capas (estándar, satélite, híbrido, tráfico).</li><li><strong>Fila de la familia</strong> (con familia activa): toca a alguien y el mapa vuela hacia él, con su tarjeta.</li><li><strong>Etiqueta flotante</strong> sobre el vehículo elegido: patente y estado ("En movimiento · 46 km/h").</li><li><strong>Hoja del vehículo</strong> abajo, con 3 alturas. Al subirla del todo, los controles de arriba se desvanecen al ritmo del dedo. Detalle en <a href="vehiculo.html">vehiculo.md</a>.</li><li><strong>Sin conexión:</strong> aviso con la última ubicación conocida.</li></ul>
+<h2>Dónde está</h2>
+<div class="table"><table><thead><tr><th>Qué</th><th>Archivo</th></tr></thead><tbody><tr><td>Pantalla</td><td><code>src/app/(tabs)/index.tsx</code></td></tr><tr><td>Barra superior, selector, filtros, búsqueda</td><td><code>src/features/map/MapOverlays.tsx</code></td></tr><tr><td>Hoja del vehículo</td><td><code>src/features/map/VehicleSheet.tsx</code></td></tr><tr><td>Etiqueta flotante</td><td><code>src/features/map/SelectedOverlay.tsx</code></td></tr><tr><td>Marcadores de vehículos</td><td><code>VehicleShape.tsx</code> → <code>MinimalMarker.tsx</code>, geometría en <code>shapeGeometry.ts</code></td></tr><tr><td>Marcadores de la familia</td><td><code>src/features/family/MemberShape.tsx</code></td></tr><tr><td>Movimiento suave del vehículo</td><td><code>useInterpolatedPosition.ts</code></td></tr><tr><td>Proveedor del mapa</td><td><code>src/features/map/provider.ts</code></td></tr><tr><td>Mapa en la web</td><td><code>src/web/react-native-maps.tsx</code> (OpenStreetMap)</td></tr><tr><td>Escritorio (≥ 1024 px)</td><td><code>src/features/map/DesktopPanel.tsx</code></td></tr></tbody></table></div>
+<h2>Reglas importantes</h2>
+<ul><li><strong>Marcadores con figuras del mapa</strong> (polígonos), nunca vistas dentro de un <code>&lt;Marker&gt;</code>: eso cierra la app en iOS.</li><li><strong>Color del vehículo:</strong> todos los estilos de marcador toman el color elegido para el vehículo (<code>markerPaint.ts</code>).</li><li><strong>Proveedor:</strong> Google Maps en Android y en los builds de iPhone; Apple Maps solo en Expo Go para iPhone. En Apple Maps el relleno de los polígonos sale negro, así que ahí los marcadores van solo con trazos (<code>appleShapes.tsx</code>) y sin animación cuadro a cuadro.</li><li><strong>Tamaño de los marcadores (Android):</strong> sale del zoom real de la cámara (<code>getCamera</code>), y las figuras se recrean al cambiar el zoom (<code>zoomKey</code>), porque Android no redibuja una figura ya creada. Antes quedaban gigantes.</li><li><strong>No pedir datos al mapa antes de <code>onMapReady</code></strong> (<code>getMapBoundaries</code>, <code>pointForCoordinate</code>): cierra la app en Android.</li><li><strong>Expo Go</strong> va liviano (<code>LITE_MAP</code>, <code>FORCE_MINIMAL</code>): solo el marcador minimalista y sin etiqueta flotante.</li><li><code>markerShapes.ts</code> es generado: no se edita (<code>node scripts/build-markers.mjs &lt;carpeta&gt;</code>).</li></ul>
+<h2>Depende del backend</h2>
+<ul><li>Posiciones en vivo por WebSocket (<code>useLivePositions</code> en <code>src/services/queries.ts</code>). Ver <a href="../backend/backend.html">backend</a>, sección "Tiempo real de vehículos".</li></ul></main></body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planes · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Planes</h1>
+<p>Los mismos de <a href="https://latgps.com/#planes">latgps.com</a>. <strong>Todos incluyen la familia.</strong></p>
+<div class="table"><table><thead><tr><th>Plan</th><th>Precio (web)</th><th>Historial</th><th>Corte de corriente</th><th>Notas</th></tr></thead><tbody><tr><td>Basic</td><td>$89.990/año + dispositivo</td><td>15 días</td><td>No</td><td>Instalación autogestionada</td></tr><tr><td>Lite</td><td>$150.000/año + dispositivo</td><td>30 días</td><td>Sí ("Corta corriente")</td><td></td></tr><tr><td>Seguimiento Activo</td><td>$150.000/año + dispositivo</td><td>15 días</td><td>No</td><td>GPS portátil sin cables</td></tr><tr><td>Sistema Antirrobo</td><td>Próximamente</td><td>90 días</td><td>Sí ("Bloqueo seguro")</td><td>Antes se llamaba "Alma" en la app</td></tr></tbody></table></div>
+<h2>Reglas</h2>
+<ul><li>Funciones por plan: <code>PLAN_FEATURES</code> en <code>src/lib/plans.ts</code>. Nombres y descripciones: <code>PLAN_INFO</code> (Antirrobo con <code>available: false</code> aparece como "Próximamente").</li><li>El servidor manda <code>basic</code>, <code>lite</code>, <code>seguimiento_activo</code> o <code>antirrobo</code>. <code>alma</code> se lee como <code>antirrobo</code>; cualquier otro valor, como <code>lite</code> (<code>normalizePlan</code>).</li><li>"¿Necesitas ver más días?" en Recorridos solo ofrece planes a la venta y del mismo tipo de equipo (<code>historyUpgrades</code>).</li><li>El nombre del corte depende del plan: <code>engineCutName</code>.</li></ul>
+<p>Pantalla: <code>src/app/plan.tsx</code>. Si cambian precios o días en la web, actualizar <code>plans.ts</code>, los Términos y la Política (<code>docs/legal/</code>).</p></main></body></html>

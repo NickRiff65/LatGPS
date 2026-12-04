@@ -1,0 +1,28 @@
+# Dependencias y salidas locales
+node_modules/
+.expo/
+dist/
+web-build/
+*.apk
+*.aab
+
+# Secretos y firmas. La plantilla compartible es .env.example.
+.env
+.env*.local
+google-services.json
+*.jks
+*.keystore
+*.p8
+*.p12
+credentials.json
+
+# Copia duplicada con el nombre mal codificado
+CÃ³digo fuente/
+
+# Compilaciones
+**/.gradle/
+**/.cxx/
+**/.kotlin/
+**/android/build/
+**/android/app/build/
+**/android/.gradle/

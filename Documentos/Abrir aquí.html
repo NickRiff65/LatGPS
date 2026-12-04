@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentos de LATGPS · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Documentos de LATGPS</h1>
+<p>Índice de todo lo escrito sobre la app. Cada carpeta agrupa un tema.</p>
+<h2>Funciones de la app (<code>funciones/</code>)</h2>
+<p>Un documento por cada parte de la app: qué ve el usuario, en qué archivos está, reglas importantes y qué necesita del backend.</p>
+<div class="table"><table><thead><tr><th>Documento</th><th>Qué cubre</th></tr></thead><tbody><tr><td><a href="funciones/mapa.html">Mapa</a></td><td>Pestaña principal, marcadores, filtros, "¿A dónde vas?", capas, escritorio</td></tr><tr><td><a href="funciones/vehiculo.html">Vehículo</a></td><td>Hoja del vehículo, acciones, sin señal, corte de corriente / bloqueo seguro</td></tr><tr><td><a href="funciones/recorridos.html">Recorridos</a></td><td>Calendario, reproducción 1x–8x, gráfico de velocidad, PDF</td></tr><tr><td><a href="funciones/alertas-y-notificaciones.html">Alertas y notificaciones</a></td><td>Pestaña Alertas, configurar alertas, push y botones</td></tr><tr><td><a href="funciones/familia.html">Familia</a></td><td>Integrantes en el mapa, invitaciones, fichas, llegadas esperadas</td></tr><tr><td><a href="funciones/sos.html">SOS</a></td><td>Botón SOS, contactos de emergencia, aviso a la familia</td></tr><tr><td><a href="funciones/navegacion.html">Navegación</a></td><td>Guía por voz, alternativas, velocidad y límite, Live Activity</td></tr><tr><td><a href="funciones/geocercas.html">Geocercas y zonas seguras</a></td><td>Zonas de vehículos y de la familia, editor de círculo y polígono</td></tr><tr><td><a href="funciones/vencimientos-y-mantenciones.html">Vencimientos y mantenciones</a></td><td>Documentos del vehículo y mantenciones por km</td></tr><tr><td><a href="funciones/widget.html">Widget</a></td><td>Widget "Mi vehículo", mini mapa, actualización con la app cerrada</td></tr><tr><td><a href="funciones/cuenta-y-acceso.html">Cuenta y acceso</a></td><td>Carga, login, Face ID, términos, pestaña Cuenta, modos de datos</td></tr><tr><td><a href="funciones/planes.html">Planes</a></td><td>Basic, Lite, Seguimiento Activo y Sistema Antirrobo</td></tr></tbody></table></div>
+<h2>Producto (<code>producto/</code>)</h2>
+<ul><li><a href="producto/prd-latgps.html">PRD de LATGPS</a>: documento de producto completo (también publicado como artefacto).</li><li><a href="producto/app-2-0.html">App 2.0</a>: familia en el mapa, SOS, development build, web y escritorio.</li></ul>
+<h2>Backend (<code>backend/</code>)</h2>
+<ul><li><a href="backend/entrega-equipo-informatico.html">Entrega al equipo informático</a>: qué construir para conectar la app con los GPS, mapa de endpoints app ↔ GPSCONTROL, cómo conectar y probar. <strong>Empezar por aquí.</strong></li><li><a href="backend/backend.html">Especificación del backend</a>: endpoints, fases, reglas de la familia, avisos, SOS, privacidad.</li><li><a href="backend/gpscontrol-api.html">API de GPSCONTROL</a>: prueba real con la plataforma de los equipos.</li></ul>
+<h2>Legal (<code>legal/</code>)</h2>
+<p>Textos que se publican en latgps.com. <code>node scripts/build-legal.mjs</code> arma las páginas y el texto de la app.</p>
+<ul><li><a href="legal/terminos.html">Términos de uso</a> · <a href="legal/privacidad.html">Política de privacidad</a> · <a href="legal/eliminar-cuenta.html">Eliminar cuenta</a></li></ul>
+<h2>Tiendas y cumplimiento (<code>tiendas/</code>)</h2>
+<ul><li><a href="tiendas/cumplimiento.html">Cumplimiento</a>: lo que falta para publicar (legal, seguridad, tiendas).</li><li><a href="tiendas/tiendas.html">Fichas de las tiendas</a>: App Privacy, Data safety, ubicación en segundo plano, notas para revisores.</li><li><a href="tiendas/google-maps-claves.html">Claves de Google Maps</a>: restringirlas y la clave del mini mapa.</li></ul>
+<h2>Guías (<code>guias/</code>)</h2>
+<ul><li><a href="guias/android-auto.html">Android Auto</a>: prototipo de la pantalla del auto.</li></ul>
+<h2>Tareas</h2>
+<ul><li><a href="pendientes.html">Pendientes</a>: lista de tareas en orden.</li></ul></main></body></html>

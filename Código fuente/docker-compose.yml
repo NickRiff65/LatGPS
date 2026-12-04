@@ -1,0 +1,37 @@
+# Despliegue de la versión web de LATGPS con Docker.
+#
+#   docker compose up -d --build        → http://localhost:8080
+#
+# Los valores salen de un archivo .env junto a este (o de variables del servidor). Ejemplo:
+#   EXPO_PUBLIC_API_MODE=http
+#   EXPO_PUBLIC_API_URL=https://api.latgps.cl/v1
+#   EXPO_PUBLIC_WS_URL=wss://api.latgps.cl/v1/realtime
+# Para una demo sin backend: EXPO_PUBLIC_API_MODE=mock.
+# Cambiar un valor requiere reconstruir la imagen (--build): quedan dentro del JavaScript.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        EXPO_PUBLIC_API_MODE: ${EXPO_PUBLIC_API_MODE:-mock}
+        EXPO_PUBLIC_API_URL: ${EXPO_PUBLIC_API_URL:-}
+        EXPO_PUBLIC_WS_URL: ${EXPO_PUBLIC_WS_URL:-}
+    image: latgps-web:${APP_VERSION:-2.0.0}
+    container_name: latgps-web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3

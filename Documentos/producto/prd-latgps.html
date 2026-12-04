@@ -1,0 +1,425 @@
+<title>PRD LATGPS 2.0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Documento técnico: columna de lectura con índice lateral fijo en escritorio; tablas con scroll propio. */
+:root {
+  --bg: #F7F6F3;
+  --surface: #FFFFFF;
+  --ink: #1D1D1B;
+  --muted: #5F5E59;
+  --line: #E2E0DA;
+  --brand: #CA181A;
+  --brand-soft: #FBE9E9;
+  --ok: #15803D;
+  --warn: #B45309;
+  --code-bg: #F0EEE9;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141412; --surface: #1D1D1B; --ink: #F2F1EE; --muted: #ABA9A2; --line: #34332F;
+    --brand: #E8484A; --brand-soft: #3A1B1B; --ok: #4ADE80; --warn: #FBBF24; --code-bg: #262522;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141412; --surface: #1D1D1B; --ink: #F2F1EE; --muted: #ABA9A2; --line: #34332F;
+  --brand: #E8484A; --brand-soft: #3A1B1B; --ok: #4ADE80; --warn: #FBBF24; --code-bg: #262522;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  font-variation-settings: "wdth" 100;
+}
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px;
+}
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px 56px; } }
+
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14px; }
+nav.toc .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a { color: var(--ink); text-decoration: none; display: block; padding: 6px 10px; border-left: 2px solid var(--line); }
+nav.toc a:hover, nav.toc a:focus-visible { border-left-color: var(--brand); color: var(--brand); outline: none; }
+nav.toc .num { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-right: 6px; }
+@media (max-width: 900px) { nav.toc { position: static; } nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+
+main { min-width: 0; max-width: 780px; }
+header.cover { border-bottom: 3px solid var(--brand); padding-bottom: 24px; margin-bottom: 8px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); font-weight: 600; }
+h1 {
+  font-family: var(--display); font-variation-settings: "wdth" 70; font-weight: 800;
+  font-size: clamp(36px, 6vw, 56px); line-height: 1; margin: 10px 0 14px; text-wrap: balance; letter-spacing: -.01em;
+}
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--muted); font-size: 14px; }
+.meta b { color: var(--ink); font-weight: 600; }
+
+h2 {
+  font-family: var(--display); font-variation-settings: "wdth" 75; font-weight: 800; font-size: 30px; line-height: 1.15;
+  margin: 56px 0 14px; scroll-margin-top: 24px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline;
+}
+h2 .num { font-family: var(--mono); font-size: 15px; color: var(--brand); font-weight: 600; }
+h3 { font-size: 19px; font-weight: 700; margin: 32px 0 8px; scroll-margin-top: 24px; }
+h4 { font-size: 15px; font-weight: 700; margin: 20px 0 6px; }
+p, li { max-width: 68ch; }
+ul, ol { padding-left: 22px; }
+li + li { margin-top: 4px; }
+a { color: var(--brand); }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 2px 6px; border-radius: 4px; }
+strong { font-weight: 700; }
+
+.callout { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+.callout.brand { border-color: var(--brand); background: var(--brand-soft); }
+.callout .t { font-weight: 700; margin-bottom: 4px; }
+
+.scroll { overflow-x: auto; margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--bg); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.y { color: var(--ok); font-weight: 600; white-space: nowrap; }
+td.n { color: var(--muted); white-space: nowrap; }
+td.w { color: var(--warn); font-weight: 600; white-space: nowrap; }
+.mono { font-family: var(--mono); font-size: 13px; }
+
+.tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.tag.mvp { border-color: var(--brand); color: var(--brand); }
+
+pre.mermaid { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 10px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; max-width: none; }
+.steps li::before { content: counter(s); font-family: var(--mono); font-weight: 600; color: var(--brand); border: 1.5px solid var(--brand); border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; font-size: 13px; }
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <div class="label">Índice</div>
+  <ol>
+    <li><a href="#resumen"><span class="num">1</span>Resumen y MVP</a></li>
+    <li><a href="#arquitectura"><span class="num">2</span>Arquitectura</a></li>
+    <li><a href="#roles"><span class="num">3</span>Roles y permisos</a></li>
+    <li><a href="#reglas"><span class="num">4</span>Reglas de negocio</a></li>
+    <li><a href="#pantallas"><span class="num">5</span>Pantallas y casos borde</a></li>
+    <li><a href="#abiertas"><span class="num">6</span>Decisiones pendientes</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="cover">
+  <h1>LATGPS 2.0: app móvil de rastreo para vehículos y familias</h1>
+  <div class="meta">
+    <span>Documento: <b>Especificación funcional y técnica</b></span>
+    <span>Para: <b>Área de Informática</b></span>
+    <span>Versión: <b>1.0 · 20-nov-2026</b></span>
+    <span>Base: <b>prototipo Expo SDK 58 (iOS, Android y web)</b></span>
+  </div>
+</header>
+
+<!-- 1 -->
+<section>
+<h2 id="resumen"><span class="num">01</span>Resumen ejecutivo y alcance del MVP</h2>
+<p>LATGPS 2.0 reemplaza el panel web <code>panel.latgps.cl</code> por una app móvil (iOS y Android) para dos usos: <strong>proteger el vehículo</strong> (ubicación en vivo, recorridos, alertas, corte de corriente) y <strong>cuidar a la familia</strong> (ubicación compartida, zonas seguras, SOS, aviso de llegada). El prototipo ya está construido y funciona completo con datos simulados; este documento describe lo que el backend y la operación deben implementar para llevarlo a producción.</p>
+
+<div class="callout brand">
+  <div class="t">Modelo de negocio que condiciona todo el diseño</div>
+  LATGPS <strong>vende, instala y configura</strong> el hardware: GPS vehiculares y portátiles con su SIM M2M. El cliente nunca da de alta un equipo. Por eso la app <strong>no tiene registro libre</strong>: la cuenta nace en el backoffice cuando un técnico asocia <code>IMEI + SIM M2M + patente + cliente</code> tras la instalación. Mercado inicial: <strong>Chile</strong>.
+</div>
+
+<h3>Lo que entra en el MVP</h3>
+<div class="scroll"><table>
+  <thead><tr><th>Módulo</th><th>Incluye</th><th>Estado del prototipo</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Cuenta</strong></td><td>Login con correo o usuario, recuperar contraseña, Face ID / huella, aceptación de Términos por versión, Mis datos y ficha de emergencia del titular.</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Mapa</strong></td><td>Vehículos y familia en vivo, filtros, selector de vehículo, capas, tráfico, "¿A dónde vas?".</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Vehículo</strong></td><td>Estado, velocidad, dirección, batería y señal del equipo, km del día, compartir ubicación con enlace temporal, vista calle.</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Recorridos</strong></td><td>Historial por día o rango (15, 30 o 90 días según plan), reproducción 1x–8x, exportar PDF.</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Alertas</strong></td><td>Bandeja, configuración por vehículo (velocidad, movimiento con motor apagado, geocercas, desconexión, horario no permitido), canales push, WhatsApp y correo.</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Corte de corriente</strong></td><td>En Lite y Antirrobo (en Antirrobo se llama "Bloqueo seguro"); mantener presionado y segundo factor (clave o biometría).</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Geocercas</strong></td><td>Polígonos dibujados punto por punto, buscador de dirección, avisos de entrada y salida.</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Familia</strong></td><td>Invitación por código, ubicación compartida, zonas seguras con horario de llegada, "Avísame cuando llegue", ¿Estás bien?, ficha de emergencia, control parental.</td><td class="y">Listo</td></tr>
+    <tr><td><strong>SOS</strong></td><td>Botón central, mantener presionado, avisa a familia y contactos de emergencia, ubicación cada 10 s, enlaces a 133 / 131 / 132.</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Navegación</strong></td><td>"Cómo llegar" con guía por voz paso a paso hasta un vehículo, un familiar o una dirección; rutas alternativas; velocidad y límite de la vía; recálculo al salirse; aviso de llegada; "Voy en camino".</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Mantenimiento</strong></td><td>Odómetro calculado por el GPS y mantenciones por kilometraje (aceite, neumáticos, filtro, frenos, mantención general) con aviso a los 500 km y "Ya lo hice".</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Vencimientos</strong></td><td>SOAP, Permiso de Circulación, Revisión Técnica (mes según el último dígito de la patente) y Licencia de conducir.</td><td class="y">Listo</td></tr>
+    <tr><td><strong>Backoffice técnico</strong></td><td>Alta de equipo y cliente, asociación IMEI + SIM + patente, planes, soporte.</td><td class="w">Por construir</td></tr>
+    <tr><td><strong>Backend</strong></td><td>API, tiempo real, avisos generados en el servidor, push, SOS con escalamiento.</td><td class="w">Por construir</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Fuera del MVP</h3>
+<ul>
+  <li>Pago y cambio de plan dentro de la app (hoy se gestiona por WhatsApp).</li>
+  <li>Android Auto y CarPlay (hay prototipo de Android Auto; CarPlay requiere permiso de Apple).</li>
+  <li>Widgets de inicio, Live Activities y alertas críticas de iOS.</li>
+  <li>Otros países (la app ya maneja números de Chile, Perú, Colombia y Ecuador, pero el lanzamiento es Chile).</li>
+</ul>
+
+<h3>Planes</h3>
+<div class="scroll"><table>
+  <thead><tr><th>Plan</th><th>Historial</th><th>Corte de corriente</th><th>Familia</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Basic</strong></td><td>15 días</td><td class="n">No</td><td class="y">Sí</td></tr>
+    <tr><td><strong>Lite</strong></td><td>30 días</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+    <tr><td><strong>Seguimiento Activo</strong> (GPS portátil)</td><td>15 días</td><td class="n">No</td><td class="y">Sí</td></tr>
+    <tr><td><strong>Antirrobo</strong> (próximamente)</td><td>90 días</td><td class="y">"Bloqueo seguro"</td><td class="y">Sí</td></tr>
+  </tbody>
+</table></div>
+<p>El servidor valida lo mismo que la app oculta: una app modificada no debe poder usar funciones que el plan no incluye.</p>
+</section>
+
+<!-- 2 -->
+<section>
+<h2 id="arquitectura"><span class="num">02</span>Arquitectura sugerida</h2>
+
+<pre class="mermaid">
+flowchart LR
+  subgraph Campo
+    GPS[GPS vehicular / portátil<br/>SIM M2M]
+    TEL[Teléfono del familiar<br/>app LATGPS]
+  end
+  subgraph Plataforma
+    ING[Servidor de ingesta GPS<br/>TCP / UDP por protocolo]
+    API[API LATGPS<br/>REST + WebSocket]
+    DB[(Base de datos<br/>PostgreSQL + series de tiempo)]
+    JOBS[Motor de reglas y colas<br/>avisos, SOS, vencimientos]
+    PUSH[Push<br/>APNs / FCM / Expo]
+    MSG[SMS / WhatsApp / correo]
+  end
+  APP[App LATGPS<br/>iOS / Android]
+  BO[Backoffice web<br/>técnicos y soporte]
+
+  GPS -- posiciones y eventos --> ING
+  ING --> DB
+  ING -- comandos de corte --> GPS
+  TEL -- HTTPS ubicación --> API
+  API <--> DB
+  DB --> JOBS
+  JOBS --> PUSH --> APP
+  JOBS --> MSG
+  APP <-- REST + WebSocket --> API
+  BO --> API
+</pre>
+
+<h3>Componentes</h3>
+<div class="scroll"><table>
+  <thead><tr><th>Componente</th><th>Responsabilidad</th><th>Recomendación</th></tr></thead>
+  <tbody>
+    <tr><td><strong>App móvil</strong></td><td>La experiencia del cliente y de la familia.</td><td>Ya construida en <strong>React Native con Expo</strong> (una base de código para iOS y Android). Mapas: Google Maps en ambas plataformas. Builds y actualizaciones con EAS.</td></tr>
+    <tr><td><strong>Ingesta GPS</strong></td><td>Recibe tramas TCP/UDP de los equipos, las decodifica, guarda posiciones y envía comandos (corte de corriente).</td><td>Hoy existe el capturador de <strong>GPSCONTROL</strong> (heartgps: Teltonika, TopFly y otros) con API documentada. Alternativa: <strong>Traccar</strong> (código abierto, más de 200 protocolos). Decidir si se reutiliza el capturador actual o se migra (ver sección 6).</td></tr>
+    <tr><td><strong>API LATGPS</strong></td><td>Autenticación, cuentas, familia, geocercas, alertas, SOS, rutas, vencimientos.</td><td>Capa propia sobre la ingesta. El contrato ya está definido en el prototipo: <code>src/services/api/types.ts</code> y <code>docs/backend/backend.md</code>.</td></tr>
+    <tr><td><strong>Tiempo real</strong></td><td>Empujar cada posición nueva a la app abierta.</td><td>WebSocket <code>wss://…/v1/realtime</code>. El token va en el primer mensaje, nunca en la URL. Si se cae, la app consulta cada 5 s en movimiento o 15 s detenido.</td></tr>
+    <tr><td><strong>Motor de reglas</strong></td><td>Generar avisos aunque nadie tenga la app abierta.</td><td>Colas con reintentos. Los avisos de familia hoy los calcula la app; el servidor debe replicar <code>detectFamilyAlerts</code> y <code>arrivals.ts</code>, que tienen tests y sirven de especificación.</td></tr>
+    <tr><td><strong>Backoffice</strong></td><td>Alta de clientes y equipos tras la instalación; soporte.</td><td>Web interna. Ver flujo abajo.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Backoffice: alta tras la instalación</h3>
+<ol class="steps">
+  <li><div><strong>Inventario.</strong> Cada equipo entra con su <code>IMEI</code>, modelo, protocolo y la SIM M2M (<code>ICCID</code>, número, operador). Estado: en bodega.</div></li>
+  <li><div><strong>Instalación.</strong> El técnico escanea el QR o código de barras del equipo desde el celular, ingresa la <strong>patente</strong> (formato chileno <code>AB·CD·12</code> o <code>AB·12·34</code>), marca, modelo, color y foto, y queda el registro de quién instaló, cuándo y dónde.</div></li>
+  <li><div><strong>Prueba.</strong> El backoffice muestra la última posición recibida y la prueba del corte de corriente. Sin un reporte reciente, no se puede entregar.</div></li>
+  <li><div><strong>Asociación.</strong> <code>IMEI + SIM + patente</code> se asignan a un <strong>cliente</strong> (RUT, nombre, correo, celular) y a un <strong>plan</strong> con su vencimiento.</div></li>
+  <li><div><strong>Activación.</strong> El cliente recibe por SMS o correo un enlace para crear su contraseña. Al entrar a la app acepta los Términos y ya ve su vehículo.</div></li>
+</ol>
+<p>Un cambio de equipo, de SIM o de vehículo es una <strong>desinstalación</strong> registrada; el historial queda ligado a la patente y al periodo.</p>
+
+<h3>Seguridad base</h3>
+<ul>
+  <li>Solo HTTPS y WSS. La app no arranca en producción con <code>http://</code> o <code>ws://</code>.</li>
+  <li>Token de sesión en el llavero del teléfono (Keychain / Keystore); refresco de token; 401 cierra la sesión.</li>
+  <li>Datos de salud y ubicación de menores cifrados en reposo, con registro de quién los consulta (Ley 19.628 y Ley 21.719).</li>
+  <li>Las claves de integración del proveedor GPS nunca van dentro de la app.</li>
+</ul>
+</section>
+
+<!-- 3 -->
+<section>
+<h2 id="roles"><span class="num">03</span>Matriz de roles y permisos</h2>
+<p>Hay dos tipos de cuenta en la app y uno interno:</p>
+<ul>
+  <li><strong>Administrador</strong>: el titular que contrató y, como máximo, un adulto más (coadministrador). Ve todos los vehículos y a toda la familia.</li>
+  <li><strong>Miembro / hijo</strong>: entra con una invitación. Comparte su ubicación, usa el SOS y responde "¿Estás bien?".</li>
+  <li><strong>Técnico / soporte LATGPS</strong>: solo en el backoffice; nunca entra a la app de un cliente.</li>
+</ul>
+
+<div class="scroll"><table>
+  <thead><tr><th>Acción</th><th>Titular</th><th>Coadmin.</th><th>Miembro adulto</th><th>Hijo menor</th></tr></thead>
+  <tbody>
+    <tr><td>Ver vehículos en vivo y recorridos</td><td class="y">Sí</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Corte de corriente</td><td class="y">Sí</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Configurar alertas y geocercas del vehículo</td><td class="y">Sí</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Ver ubicación de toda la familia</td><td class="y">Sí</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Ver la ficha de salud de otros</td><td class="y">Sí</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Invitar o quitar integrantes</td><td class="y">Sí</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Nombrar coadministrador (máx. 2 en total)</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Cambiar los datos y controles del titular</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Zonas seguras y horario de llegada</td><td class="y">Sí</td><td class="y">Sí</td><td class="n">No</td><td class="n">No</td></tr>
+    <tr><td>Compartir su propia ubicación</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+    <tr><td><strong>Pausar su ubicación</strong></td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí, si no está bloqueado</td><td class="w">No (control parental)</td></tr>
+    <tr><td>Ver quién ve su ubicación</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+    <tr><td>Usar el SOS</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td></tr>
+    <tr><td>Sus contactos de emergencia</td><td class="y">Propios</td><td class="y">Propios</td><td class="y">Propios</td><td class="y">Propios</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Control parental de ubicación no pausable</h3>
+<ul>
+  <li>Un menor (<code>minor: true</code>) no puede ser administrador.</li>
+  <li>Con <code>controls.lockSharing</code> activo, el menor no ve la opción de pausar y el servidor responde <code>422</code> a <code>PUT /me/sharing</code>.</li>
+  <li>Si el teléfono deja de reportar o se apaga, igual se avisa (<code>phone_off</code> a los 20 min): no se puede evitar el aviso apagando la app.</li>
+  <li>Al unirse, un adulto responsable autoriza escribiendo su nombre (<code>guardianName</code>); el servidor guarda ese consentimiento con fecha, versión de los Términos e IP.</li>
+  <li>Un miembro adulto solo recibe de la familia <code>id</code>, nombre, relación y color: nunca la ficha, el teléfono ni los controles de otros.</li>
+</ul>
+</section>
+
+<!-- 4 -->
+<section>
+<h2 id="reglas"><span class="num">04</span>Reglas de negocio críticas</h2>
+
+<h3 id="corte">4.1 Corte de corriente remoto</h3>
+<p>Es la acción más sensible de la app: inmoviliza un vehículo. Disponible solo en planes Lite y Antirrobo; en Antirrobo se llama <strong>"Bloqueo seguro"</strong>.</p>
+<ol class="steps">
+  <li><div><strong>Permiso.</strong> Solo administradores, con el plan vigente que lo incluya. El servidor lo valida (<code>422</code> si no corresponde).</div></li>
+  <li><div><strong>Confirmación física.</strong> El usuario debe <strong>mantener presionado el botón 2 segundos</strong>; un toque no basta. No se debe quitar.</div></li>
+  <li><div><strong>Segundo factor.</strong> Si el cliente activó la <strong>clave de 4 dígitos</strong>, se pide la clave; viaja con el comando y el servidor la valida contra un hash (se rechazan claves obvias como <code>0000</code> o <code>1234</code>; a los 5 fallos, bloqueo de 15 minutos y aviso al titular). Si no hay clave, se pide <strong>Face ID o huella</strong> del teléfono (LATGPS no guarda nada biométrico). Hoy, un teléfono sin clave ni biometría solo exige mantener presionado: se recomienda pedir la contraseña de la cuenta en ese caso.</div></li>
+  <li><div><strong>Regla de seguridad vial.</strong> El equipo solo corta con el vehículo detenido o lento (el prototipo usa <strong>bajo 20 km/h</strong>; confirmar la regla real del equipo). Si va más rápido, el comando queda <strong>programado</strong> y se ejecuta al bajar de esa velocidad, con un máximo de 5 minutos de espera.</div></li>
+  <li><div><strong>Confirmación del equipo.</strong> La app muestra "Enviando", "Programado" y "Bloqueado" según la respuesta real del equipo, no del servidor. Si el equipo no responde en el tiempo definido, se informa y se puede reintentar o cancelar.</div></li>
+  <li><div><strong>Registro.</strong> Cada comando guarda quién, cuándo, desde qué dispositivo, la posición y el resultado. Se avisa por push a todos los administradores.</div></li>
+</ol>
+
+<h3 id="geocercas">4.2 Geocercas y horarios de regreso</h3>
+<ul>
+  <li><strong>Geocercas del vehículo</strong>: polígonos de 3 a 30 puntos (las antiguas circulares se convierten en 8 puntos). Avisos de entrada y salida configurables por zona.</li>
+  <li><strong>Zonas seguras de la familia</strong> (Casa, Colegio, Trabajo…): se aplican a toda la familia o a integrantes elegidos. Avisos de llegada y salida solo <strong>en el cambio de estado</strong>, nunca repetidos.</li>
+  <li><strong>Horario de llegada de una zona</strong> (<code>arriveBy</code>): por ejemplo "Colegio, lunes a viernes, 08:15". Entre esa hora y 3 horas después, a quien deba estar y no esté se le genera un aviso de atraso, una vez por zona, integrante y día.</li>
+  <li><strong>"Avísame cuando llegue"</strong>: por única vez, hacia una zona o cualquier dirección (llega a 150 m). Hora límite opcional: si vence sin llegar, aviso de prioridad alta a los administradores. Sin hora límite, expira a las 12 h sin aviso.</li>
+  <li><strong>Horario no permitido</strong> (toque de queda): vehículo en movimiento o integrante fuera de Casa dentro de una franja que puede cruzar la medianoche (por ejemplo 23:00 a 06:00).</li>
+  <li>Con el teléfono apagado o la ubicación pausada no se generan avisos de zona ni de batería: los datos ya no son confiables.</li>
+</ul>
+
+<h3 id="frecuencias">4.3 Frecuencias de reporte</h3>
+<p>Los equipos los configura LATGPS antes de la entrega; los teléfonos los controla la app.</p>
+<div class="scroll"><table>
+  <thead><tr><th>Fuente</th><th>Situación</th><th>Frecuencia</th><th>Notas</th></tr></thead>
+  <tbody>
+    <tr><td><strong>GPS vehicular</strong></td><td>En movimiento (ignición encendida)</td><td class="mono">cada 10–15 s, o cada 100 m, o al girar más de 15°</td><td>Lo que ocurra primero: así las curvas salen bien en los recorridos.</td></tr>
+    <tr><td></td><td>Detenido con motor encendido</td><td class="mono">cada 60 s</td><td>Permite detectar ralentí excesivo.</td></tr>
+    <tr><td></td><td>Estacionado (ignición apagada)</td><td class="mono">cada 30 min (keep-alive)</td><td>Más un reporte inmediato ante movimiento con motor apagado (posible robo o grúa).</td></tr>
+    <tr><td><strong>GPS portátil</strong></td><td>En movimiento / quieto</td><td class="mono">cada 30–60 s / cada 10 min</td><td>Equilibrio con la batería; avisar bajo 20 %.</td></tr>
+    <tr><td><strong>Teléfono familiar</strong></td><td>App abierta</td><td class="mono">cada 15 s</td><td>Ya implementado.</td></tr>
+    <tr><td></td><td>App cerrada</td><td class="mono">cada 50 m o 60 s</td><td>Ubicación en segundo plano (indicador azul en iOS, notificación fija en Android).</td></tr>
+    <tr><td><strong>Modo SOS</strong></td><td>Teléfono o equipo con SOS activo</td><td class="mono">cada 10 s</td><td>Hasta que alguien cancele con "Estoy bien" o lo cierre un operador.</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Sin señal:</strong> un vehículo sin reportes por 30 min (o sin fix GPS) se muestra como "Sin señal del equipo"; un teléfono, a los 20 min. Confirmar ambos umbrales con la configuración real de los equipos.</p>
+
+<h3 id="sos">4.4 SOS</h3>
+<ol class="steps">
+  <li><div>Se activa <strong>manteniendo presionado el botón central 3 segundos</strong>, para evitar envíos por error. Con "Estoy bien, cancelar alerta" se cierra y se avisa a todos los que lo recibieron.</div></li>
+  <li><div>Avisa por push de máxima prioridad a la familia (salvo a quien lo activó) y por SMS o WhatsApp a los contactos de emergencia (máx. 3) con un enlace de ubicación en vivo.</div></li>
+  <li><div>La app envía la ubicación cada 10 s. Quien lo vea toca "Lo estoy viendo" y el resto recibe "Diego vio tu SOS".</div></li>
+  <li><div>Si <strong>en 2 minutos nadie lo vio</strong>, se deriva a la central de monitoreo LATGPS.</div></li>
+  <li><div>La pantalla siempre muestra los enlaces directos a <strong>Carabineros 133</strong>, <strong>SAMU 131</strong> y <strong>Bomberos 132</strong>. El SOS no reemplaza a los servicios de emergencia.</div></li>
+</ol>
+<p>El SOS debe funcionar aunque falle todo lo demás: colas con reintentos, alerta interna si un SMS no sale y monitoreo.</p>
+
+<h3 id="push">4.5 Notificaciones push</h3>
+<div class="scroll"><table>
+  <thead><tr><th>Prioridad</th><th>Eventos</th><th>Comportamiento</th></tr></thead>
+  <tbody>
+    <tr><td class="w">Crítica</td><td>SOS, "Necesito ayuda", movimiento con motor apagado, desconexión del equipo, corte de corriente ejecutado</td><td>Canal propio en Android con sonido; en iOS evaluar "alertas críticas" (permiso especial de Apple). A todos los administradores.</td></tr>
+    <tr><td><strong>Alta</strong></td><td>No llegó a la hora, exceso de velocidad, salida de geocerca, horario no permitido</td><td>Sonido normal, una vez por evento.</td></tr>
+    <tr><td><strong>Normal</strong></td><td>Llegó a una zona, batería baja, encendido y apagado, vencimientos</td><td>Sin sonido insistente; se respetan los controles de cada integrante y las preferencias de canal.</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Toda push lleva <code>{ type, lat, lng, vehicleId | memberId }</code> para abrir el mapa en ese punto.</li>
+  <li>Se avisa solo en el cambio de estado; batería baja, una vez por descarga (vuelve a avisar al cargar sobre 30 %).</li>
+  <li><strong>Vencimientos:</strong> recordatorio por defecto 15 días antes. Fechas sugeridas: <strong>SOAP</strong> y <strong>Permiso de Circulación</strong> al 31 de marzo; <strong>Revisión Técnica</strong> al último día del mes que corresponde al último dígito de la patente (9 enero, 0 febrero, 1 abril, 2 mayo, 3 junio, 4 julio, 5 agosto, 6 septiembre, 7 octubre, 8 noviembre); <strong>Licencia</strong> la ingresa el usuario. La tabla es configurable.</li>
+  <li>Canales adicionales por cuenta: WhatsApp (plantillas aprobadas por Meta y consentimiento de cada número) y correo.</li>
+</ul>
+</section>
+
+<!-- 5 -->
+<section>
+<h2 id="pantallas"><span class="num">05</span>Pantallas y casos borde</h2>
+
+<h3>Listado de pantallas</h3>
+<div class="scroll"><table>
+  <thead><tr><th>Área</th><th>Pantallas</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Acceso</strong></td><td>Splash animado · Bienvenida de 3 pasos · Login · Recuperar contraseña · Unirse a una familia (código) · Aceptar Términos</td></tr>
+    <tr><td><strong>Mapa</strong> (pestaña)</td><td>Mapa con vehículos y familia · Fila de la familia · Selector de vehículo · Capas · Panel del vehículo · Tarjeta del integrante · Banner de emergencia</td></tr>
+    <tr><td><strong>Recorridos</strong> (pestaña)</td><td>Tira de días · Mapa del recorrido · Reproducción · Resumen del día · Línea de tiempo de eventos · Exportar</td></tr>
+    <tr><td><strong>Alertas</strong> (pestaña)</td><td>Bandeja de vehículos · Bandeja de familia · Configurar alertas</td></tr>
+    <tr><td><strong>SOS</strong> (botón central)</td><td>Hoja SOS · Cuenta regresiva · SOS activo · Historial</td></tr>
+    <tr><td><strong>Cuenta</strong> (pestaña)</td><td>Mis datos y ficha · Mi celular · Mi familia · Vehículos · Contactos de emergencia · Vencimientos · Notificaciones · Plan · Seguridad</td></tr>
+    <tr><td><strong>Vehículo</strong></td><td>Editar vehículo (nombre, tipo, color, marcador, foto) · Corte de corriente · Clave del corte · Geocercas · Editor de geocerca · Compartir ubicación</td></tr>
+    <tr><td><strong>Familia</strong></td><td>Mi familia · Invitar · Ficha del integrante · Editar ficha · Zonas seguras · Editor de zona · Avísame cuando llegue · Inicio del miembro</td></tr>
+    <tr><td><strong>Navegación</strong></td><td>¿A dónde vas? · Vista previa de la ruta · Guía paso a paso · Opciones de la voz</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Casos borde</h3>
+<div class="scroll"><table>
+  <thead><tr><th>Situación</th><th>Qué hace la app</th><th>Qué necesita el backend</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Equipo sin señal</strong> (30 min sin reportar o sin fix)</td><td>"Sin señal · hace 2 h", marcador gris, "Última ubicación: …", tarjeta con desde cuándo y botón para avisar a LATGPS por WhatsApp. No dice "Apagado".</td><td>Hora del último reporte y si tuvo fix; aviso de desconexión.</td></tr>
+    <tr><td><strong>GPS sin fix pero conectado</strong></td><td>"Buscando señal"; mantiene la última posición válida.</td><td>Distinguir sin cobertura celular de sin satélites.</td></tr>
+    <tr><td><strong>App sin internet</strong></td><td>Banner "Sin conexión"; muestra los últimos datos y reintenta solo.</td><td>Respuestas idempotentes al reintentar.</td></tr>
+    <tr><td><strong>Teléfono sin permiso de ubicación</strong></td><td>Explica para qué se usa antes de pedirlo; si lo niega, la familia ve "Ubicación desactivada" y el integrante ve cómo activarla en Ajustes.</td><td>Guardar el estado del permiso por dispositivo.</td></tr>
+    <tr><td><strong>Permiso solo "mientras se usa"</strong></td><td>Comparte solo con la app abierta y lo indica.</td><td>Aviso <code>phone_off</code> si deja de reportar.</td></tr>
+    <tr><td><strong>Ubicación pausada</strong> por el integrante</td><td>La familia ve "Pausó su ubicación" y desde cuándo.</td><td>Guardar el estado sin la posición; menor con bloqueo → <code>422</code>.</td></tr>
+    <tr><td><strong>Batería baja</strong> del teléfono o del portátil</td><td>Punto ámbar en la fila de la familia; aviso una vez por descarga.</td><td>Umbral 20 %, rearme sobre 30 %.</td></tr>
+    <tr><td><strong>Plan vencido</strong></td><td>Avisa los días restantes y ofrece renovar por WhatsApp.</td><td>Bloquear funciones del plan; los datos de la familia no se borran de inmediato.</td></tr>
+    <tr><td><strong>Términos actualizados</strong></td><td>Pantalla que tapa la app hasta aceptar la versión nueva.</td><td><code>POST /me/terms-acceptance</code> con versión, fecha e IP.</td></tr>
+    <tr><td><strong>Sesión vencida</strong></td><td>Renueva el token solo; si no puede, vuelve al login.</td><td>Token de refresco y revocación al cambiar la contraseña.</td></tr>
+    <tr><td><strong>Corte de corriente en movimiento</strong></td><td>"Programado: se aplicará al bajar de 20 km/h".</td><td>Estado del comando desde el equipo.</td></tr>
+    <tr><td><strong>Invitación vencida o usada</strong></td><td>Mensaje claro y opción de pedir otra.</td><td>Código de un solo uso, 48 h, límite de intentos por IP.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Alta rápida con QR o código de vinculación</h3>
+<ul>
+  <li><strong>Familia (ya en el prototipo):</strong> el administrador crea una invitación y obtiene un código de 6 caracteres (sin O/0 ni I/1, para dictarlo por teléfono) y un enlace. El integrante instala la app, toca "Tengo una invitación familiar", escribe el código o abre el enlace, revisa qué va a compartir y acepta. Se puede mostrar también como <strong>QR</strong> para escanearlo en persona.</li>
+  <li><strong>Cliente nuevo:</strong> en la entrega del vehículo, el técnico muestra un QR desde el backoffice; el cliente lo escanea, crea su contraseña y entra directo a su vehículo. Alternativa sin QR: enlace por SMS o correo.</li>
+  <li><strong>Técnico:</strong> escanea el código del equipo (IMEI) para asociarlo en segundos, sin tipear números largos.</li>
+</ul>
+</section>
+
+<!-- 6 -->
+<section>
+<h2 id="abiertas"><span class="num">06</span>Decisiones pendientes</h2>
+<div class="scroll"><table>
+  <thead><tr><th>Tema</th><th>Pregunta</th><th>Responsable</th></tr></thead>
+  <tbody>
+    <tr><td>Ingesta</td><td>¿Se reutiliza el capturador de GPSCONTROL (heartgps) o se migra a un servidor propio como Traccar? Hoy su API de portal entrega login, vehículos, posiciones, historial, alertas y comandos.</td><td>Informática + GPSCONTROL</td></tr>
+    <tr><td>Corte de corriente</td><td>Velocidad máxima real para ejecutar el corte y tiempo de espera de la confirmación del equipo.</td><td>GPSCONTROL</td></tr>
+    <tr><td>Frecuencias</td><td>Confirmar los intervalos de la sección 4.3 según plan de datos de la SIM M2M y batería de los portátiles.</td><td>Operaciones</td></tr>
+    <tr><td>Mensajería</td><td>Proveedor de SMS y WhatsApp; plantillas aprobadas; central de monitoreo que reciba los SOS escalados.</td><td>Operaciones</td></tr>
+    <tr><td>Pagos</td><td>¿Habrá pago o cambio de plan en la app?</td><td>Negocio</td></tr>
+    <tr><td>Retención</td><td>Cuánto se guardan las posiciones de la familia (propuesta: 30 días), los avisos (90 días) y la familia si vence el plan.</td><td>Legal</td></tr>
+    <tr><td>Legal</td><td>Términos, Política de privacidad y página de eliminación de cuenta (borradores en <code>docs/legal/</code>).</td><td>Legal</td></tr>
+    <tr><td>Tiendas</td><td>Cuenta de Apple Developer de empresa (D-U-N-S), cuenta de prueba para revisores y formulario de ubicación en segundo plano de Google Play.</td><td>Negocio + Informática</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<footer>
+  Referencias en el repositorio de la app: <code>docs/backend/backend.md</code> (contrato del backend), <code>src/services/api/types.ts</code> (tipos de datos), <code>docs/tiendas/cumplimiento.md</code> (legal y tiendas), <code>docs/backend/gpscontrol-api.md</code> (API actual de GPSCONTROL).
+</footer>
+</main>
+</div>

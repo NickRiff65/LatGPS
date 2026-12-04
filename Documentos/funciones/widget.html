@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widget "Mi vehículo" y Live Activity · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Widget "Mi vehículo" y Live Activity</h1>
+<p>Requieren un <strong>development build</strong> o la app de la tienda (no funcionan en Expo Go). Se hacen con <code>expo-widgets</code>.</p>
+<h2>Widget de inicio (iPhone y Android)</h2>
+<ul><li><strong>Solo autos</strong> (sin remolques ni GPS portátiles): nombre, patente, estado en color, dirección y hora del último reporte.</li><li><strong>Mini mapa</strong> a la derecha con el auto al centro, en su color (si hay clave de Maps Static API).</li><li><strong>Con más de un auto:</strong> tocarlo pasa al siguiente sin abrir la app (en iPhone desde iOS 17). Puntos ● ○ arriba indican cuál es. Parte en el auto elegido en la app.</li><li><strong>iPhone:</strong> tamaños chico y mediano en inicio, y rectangular y en línea en la pantalla bloqueada.</li></ul>
+<h2>Cómo se actualiza</h2>
+<ul><li><strong>Con la app abierta:</strong> cada vez que cambia la posición (<code>WidgetSync</code> en <code>src/widgets/index.tsx</code>).</li><li><strong>Con la app cerrada:</strong> una tarea cada ~15 min (mínimo de Android; en iPhone cuando el sistema decida). No corre si el usuario cerró la app a la fuerza.</li><li><strong>Al instante:</strong> push silenciosa del servidor con <code>{ "type": "widget_refresh" }</code>.</li></ul>
+<h2>Dónde está</h2>
+<div class="table"><table><thead><tr><th>Qué</th><th>Archivo</th></tr></thead><tbody><tr><td>Diseño Android / iPhone</td><td><code>src/widgets/VehicleWidget.android.tsx</code>, <code>VehicleWidget.ios.tsx</code></td></tr><tr><td>Datos, mini mapa, auto mostrado</td><td><code>src/widgets/data.ts</code></td></tr><tr><td>Tarea de fondo y push</td><td><code>src/widgets/background.ts</code> (se carga desde <code>index.js</code>)</td></tr><tr><td>Sincronización con la app</td><td><code>src/widgets/index.tsx</code></td></tr><tr><td>Configuración</td><td>plugins <code>expo-widgets</code> y <code>expo-background-task</code> en <code>app.config.ts</code></td></tr></tbody></table></div>
+<h2>Live Activity de la navegación (solo iPhone)</h2>
+<ul><li>Próxima maniobra, distancia, hora de llegada, barra de progreso y lo que falta, en la pantalla bloqueada y la Dynamic Island. Se cierra sola al llegar. <code>src/widgets/NavActivity.ios.tsx</code>.</li></ul>
+<h2>Configuración pendiente</h2>
+<ul><li>Clave <code>EXPO_PUBLIC_GOOGLE_STATIC_MAPS_KEY</code> para el mini mapa: ver <a href="../tiendas/google-maps-claves.html">claves de Google Maps</a>, sección 3.</li><li>Push silenciosa desde el backend: ver <a href="../backend/backend.html">backend</a>, "Notificaciones push".</li><li>Live Activity durante un SOS o con un corte de corriente pendiente.</li></ul></main></body></html>

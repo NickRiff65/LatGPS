@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuenta y acceso · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Cuenta y acceso</h1>
+<h2>Entrada a la app</h2>
+<ul><li><strong>Pantalla de carga:</strong> la A del logo se dibuja; si la carga demora, ondas de ubicación salen de la A, la flecha late y aparece "Cargando…". Respeta "Reducir movimiento". <code>src/features/onboarding/AnimatedSplash.tsx</code>.</li><li><strong>Bienvenida</strong> de 3 pasos la primera vez: <code>src/app/onboarding.tsx</code>.</li><li><strong>Inicio de sesión:</strong> correo y contraseña (la cuenta la crea LATGPS al contratar; <strong>no hay registro</strong> en la app), "¿Olvidaste tu contraseña?", "Tengo una invitación familiar". <code>src/app/login.tsx</code>, <code>forgot-password.tsx</code>, <code>join.tsx</code>.</li><li><strong>Face ID / huella</strong> al abrir, si se activa: <code>src/features/auth/biometrics.ts</code>. No funciona en Expo Go para iPhone.</li><li><strong>Términos:</strong> antes de usar la app (y cada vez que cambian) se aceptan los Términos y la Política de privacidad, que se leen completos en paneles desplegables. Ver <a href="#legal">legal</a>.</li></ul>
+<h2>Pestaña Cuenta</h2>
+<div class="table"><table><thead><tr><th>Opción</th><th>Archivo</th></tr></thead><tbody><tr><td>Mis datos (nombre, contacto, ficha)</td><td><code>src/app/profile.tsx</code>, <code>src/app/my-card.tsx</code></td></tr><tr><td>Mi celular (a quién llama la familia)</td><td><code>src/app/my-phone.tsx</code></td></tr><tr><td>Mis vehículos</td><td><code>src/app/vehicles.tsx</code>, <code>src/app/vehicle/[id].tsx</code></td></tr><tr><td>Configurar alertas</td><td><code>src/app/alert-settings.tsx</code> → <a href="alertas-y-notificaciones.html">alertas</a></td></tr><tr><td>Contactos de emergencia</td><td><code>src/app/emergency-contacts.tsx</code> → <a href="sos.html">SOS</a></td></tr><tr><td>Vencimientos y mantenciones</td><td><a href="vencimientos-y-mantenciones.html">vencimientos-y-mantenciones.md</a></td></tr><tr><td>Voz de la guía</td><td><code>src/app/nav-voice.tsx</code></td></tr><tr><td>Planes</td><td><code>src/app/plan.tsx</code> → <a href="planes.html">planes</a></td></tr><tr><td>Mi familia</td><td><a href="familia.html">familia.md</a></td></tr><tr><td>Cerrar sesión</td><td>(no hay "Eliminar mi cuenta" en la app: se pide por la página pública)</td></tr></tbody></table></div>
+<p>Pantalla: <code>src/app/(tabs)/account.tsx</code>. Sesión en el llavero del teléfono: <code>src/store/session.ts</code>.</p>
+<h2>Legal</h2>
+<ul><li>Textos en <code>docs/legal/</code> (Términos, Privacidad, Eliminar cuenta). <code>node scripts/build-legal.mjs</code> genera las páginas web (<code>web-legal/</code>) y el texto de la app (<code>src/features/auth/legalText.ts</code>).</li><li>Versión vigente: <code>TERMS_VERSION</code> en <code>src/lib/legal.ts</code>. Pantalla: <code>src/features/auth/TermsGate.tsx</code> y <code>LegalAccordion.tsx</code>.</li><li>Enlaces públicos (latgps.com): <code>LEGAL_URLS</code> en <code>src/lib/links.ts</code>.</li></ul>
+<h2>Modos de datos</h2>
+<ul><li><code>EXPO_PUBLIC_API_MODE</code>: <code>mock</code> (datos simulados, por defecto), <code>http</code> (backend propio) o <code>gpscontrol</code> (prueba real con GPSCONTROL y el teléfono como GPS). Ver <a href="../backend/gpscontrol-api.html">GPSCONTROL</a>.</li></ul></main></body></html>

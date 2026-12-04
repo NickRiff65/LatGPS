@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restringir las claves de Google Maps · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Restringir las claves de Google Maps</h1>
+<p>La app usa dos claves, guardadas como variables de EAS (entorno de cada build), nunca en el código: <code>GOOGLE_MAPS_API_KEY_ANDROID</code> y <code>GOOGLE_MAPS_API_KEY_IOS</code> (ver <code>app.config.ts</code>). Van dentro de la app instalada, así que cualquiera puede sacarlas de un APK: <strong>restringirlas evita que alguien las use y te cobren a ti</strong>.</p>
+<p>Todo se hace en <a href="https://console.cloud.google.com/">Google Cloud Console</a> → el proyecto de LATGPS → <strong>APIs y servicios → Credenciales</strong>. Nadie más que tú debe hacerlo; no pegues las claves en el chat.</p>
+<p>---</p>
+<h2>1. Clave de Android</h2>
+<ol><li>Abre la clave que está en <code>GOOGLE_MAPS_API_KEY_ANDROID</code>.</li><li><strong>Restricciones de aplicación</strong> → <strong>Apps para Android</strong> → <strong>Agregar</strong>, una fila por huella:</li></ol>
+<p>| Nombre del paquete | Huella SHA-1 | De dónde sale | | --- | --- | --- | | <code>com.latgps.app</code> | SHA-1 del keystore de EAS | Terminal: <code>npx eas-cli credentials -p android</code> → perfil <code>development</code> o <code>production</code> → "Keystore" muestra <strong>SHA1 Fingerprint</strong>. Es el mismo para los builds de desarrollo, preview y producción. | | <code>com.latgps.app</code> | SHA-1 de la firma de Google Play | Play Console → la app → <strong>Prueba y lanzamiento → Configuración → Integridad de la app → Firma de apps</strong> → "Certificado de la clave de firma de apps". Existe recién cuando subas el primer build a Play. |</p>
+<ol><li><strong>Restricciones de API</strong> → <strong>Restringir clave</strong> → marca solo <strong>Maps SDK for Android</strong>.</li><li>Guarda. Tarda hasta 5 minutos en aplicarse.</li></ol>
+<h2>2. Clave de iPhone</h2>
+<ol><li>Abre la clave que está en <code>GOOGLE_MAPS_API_KEY_IOS</code>.</li><li><strong>Restricciones de aplicación</strong> → <strong>Apps para iOS</strong> → agrega el bundle ID <code>com.latgps.app</code>.</li><li><strong>Restricciones de API</strong> → solo <strong>Maps SDK for iOS</strong>.</li><li>Guarda.</li></ol>
+<h2>3. Clave del mini mapa del widget (Maps Static API)</h2>
+<p>El widget "Mi vehículo" muestra un mini mapa con el auto al centro. La app descarga esa imagen con la <strong>Maps Static API</strong>, que usa una clave <strong>aparte</strong> (las de Android e iPhone están restringidas a otras APIs):</p>
+<ol><li><strong>APIs y servicios → Biblioteca</strong> → habilita <strong>Maps Static API</strong>.</li><li><strong>Credenciales → Crear credenciales → Clave de API</strong>. En <strong>Restricciones de API</strong> deja solo <strong>Maps Static API</strong>. (Las restricciones por app no aplican a esta API; la protegen el límite de API y el tope diario.)</li><li><strong>Cuotas</strong> de Maps Static API: tope diario (por ejemplo 2.000 imágenes). La app descarga una imagen nueva solo cuando el auto se movió ~100 m.</li><li>Guárdala en EAS como <code>EXPO_PUBLIC_GOOGLE_STATIC_MAPS_KEY</code> (y en el <code>.env</code> del computador para el servidor de desarrollo). Sin esa clave el widget funciona igual, sin mapa.</li></ol>
+<p>Más adelante conviene que el backend genere la imagen y la clave no vaya en la app.</p>
+<h2>4. Límites y alertas de cobro (recomendado)</h2>
+<ul><li><strong>APIs y servicios → Maps SDK for Android / iOS → Cuotas</strong>: pon un tope diario de cargas de mapa (por ejemplo, el doble de lo que esperas usar) para que un abuso no se transforme en una cuenta alta.</li><li><strong>Facturación → Presupuestos y alertas</strong>: crea un presupuesto mensual con aviso al 50 %, 90 % y 100 %.</li></ul>
+<h2>5. Revisar que sigue funcionando</h2>
+<ol><li>Instala el último development build de Android (no Expo Go: Expo Go usa su propia clave) y abre el mapa.</li><li>Si sale gris o en blanco con el logo de Google, la huella o el paquete no calzan: revisa el SHA-1. En el log del teléfono (<code>adb logcat | findstr Google</code>) aparece "Authorization failure" con el SHA-1 que mandó la app: cópialo tal cual a la clave.</li><li>Lo mismo en iPhone cuando exista el build (requiere la cuenta de Apple Developer).</li></ol>
+<h2>6. Si alguna vez una clave se filtra</h2>
+<p>Crea una clave nueva con las mismas restricciones, actualízala en EAS (<code>npx eas-cli env:update --variable-name GOOGLE_MAPS_API_KEY_ANDROID --environment production</code> y los demás entornos), lanza un build nuevo y borra la clave vieja cuando los teléfonos ya tengan la versión nueva.</p>
+<blockquote>La web de prueba de la app no usa Google Maps (usa mapas de OpenStreetMap), así que no necesita clave.</blockquote></main></body></html>

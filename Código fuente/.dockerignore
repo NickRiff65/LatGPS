@@ -1,0 +1,14 @@
+node_modules
+dist
+web-build
+.expo
+.git
+.claude
+ios
+android
+coverage
+*.log
+# Nunca dentro de la imagen: tiene claves.
+.env
+.env.*
+!.env.example

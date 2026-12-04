@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API de GPSCONTROL (heartgps): lo que se sabe · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>API de GPSCONTROL (heartgps): lo que se sabe</h1>
+<p>Fuente: documentación "Móviles — contrato de integración" en <code>heartgps.gpscontrol.cl/moviles/documentacion</code> (leída el 17-11-2026). Falta la especificación completa del Swagger (<code>/api/docs</code>, protegida con clave aparte).</p>
+<h2>Conexión</h2>
+<ul><li>Base: <code>https://heartgps.gpscontrol.cl/api/v1</code> (API Nest, HTTPS JSON).</li><li>Swagger: <code>https://heartgps.gpscontrol.cl/api/docs</code> (pide usuario y contraseña del navegador).</li></ul>
+<h2>Autenticación (sirve para el login de la app)</h2>
+<ul><li><code>POST /portal/auth/login</code> <code>{ usernameOrEmail, password, companyId? }</code> → <code>{ accessToken (JWT), refreshToken, expiresIn: 3600, activeCompanyId, user: { id, username }, memberships }</code>. Mismas credenciales que <code>tracking.gpscontrol.cl/login</code>.</li><li><code>POST /portal/auth/refresh</code> <code>{ refreshToken }</code>.</li><li>Después: <code>Authorization: Bearer &lt;accessToken&gt;</code>.</li><li>Alternativa máquina a máquina: header <code>x-integration-key</code> (clave de la empresa). <strong>Nunca va en la app.</strong></li></ul>
+<h2>Lo que cubre esta página: el celular como GPS (modo familia)</h2>
+<ul><li><code>POST /mobile/telemetry</code> <code>{ deviceId, ts, lat, lng, speed, heading, battery, charging, accuracy, gsm?, satellites?, hdop?, phoneImei?, iccid?, gpsImei?, appVersion, platform }</code>. <code>deviceId</code> = ID estable de la instalación. Si el teléfono está bloqueado en la empresa: <code>403 { error: "device_ingest_blocked" }</code>.</li><li><code>POST /mobile/telemetry/batch</code>, <code>POST /mobile/events</code> (paleta: <code>low_battery</code>, <code>heartbeat_lost</code>… o los 64 códigos canónicos: <code>SOS</code>, <code>GEOFENCE_ENTER/EXIT</code>, <code>OVERSPEED</code>, <code>IGNITION_ON/OFF</code>, <code>POWER_DISCONNECT</code>…).</li><li><code>POST /mobile/heartbeat</code> (fase 2) y <code>POST /mobile/media</code> (fotos/clips, fase 3).</li><li>Catálogo de eventos: <code>GET /ext/v1/catalog/event-codes</code> (con integration key).</li></ul>
+<p>Encaja con <code>api.family.reportPosition</code> del modo integrante (<code>src/features/family/locationSharing.ts</code>).</p>
+<h2>Lo que falta para ver los vehículos en la app</h2>
+<p>Endpoints de <strong>consulta</strong> con el JWT del usuario: lista de vehículos de la empresa, última posición, historial/recorridos por fecha, eventos/alertas, y comandos (corte de corriente) con su confirmación. Se esperan en el Swagger completo (<code>/api/docs</code>).</p>
+<h2>Swagger completo (leído el 17-11-2026)</h2>
+<p><code>GET /api/docs-json</code> (OpenAPI 3, ~1.300 endpoints; protegido con usuario del navegador). Casi ninguna respuesta trae esquema: los formatos de salida hay que verlos con una llamada real.</p>
+<p>Para la app (portal de clientes, <code>Authorization: Bearer</code> del login):</p>
+<ul><li>Auth: <code>POST /portal/auth/login</code> <code>{ usernameOrEmail, password, companyId? }</code>, <code>POST /portal/auth/login/2fa</code>, <code>POST /portal/auth/refresh</code>, <code>POST /portal/auth/logout</code>, <code>POST /portal/auth/forgot-password</code>, <code>POST /portal/auth/select-company</code>, <code>GET /portal/me</code> (sesión + membresías).</li><li>Vehículos: <code>GET /portal/vehicles</code>, <code>GET/PATCH /portal/vehicles/{id}</code>, <code>GET /portal/fleets/full-vehicles</code>.</li><li>Posiciones: <code>GET /portal/fleet/positions?updatedSince=</code> (obligatorio) y <code>GET /portal/fleet/positions/stream</code> (tiempo real), <code>GET /portal/fleet/trail</code>.</li><li>Recorridos: <code>GET /portal/history/track?vehicleId&amp;from&amp;to&amp;fromTime&amp;toTime</code>, <code>GET /portal/history/calendar</code>, <code>GET /portal/reports/trips</code>.</li><li>Alertas: <code>GET /portal/alerts/feed</code>, <code>GET /portal/alerts/stream</code>, configuración en <code>/portal/alerts/config/*</code>.</li><li>Corte de corriente / salidas: <code>GET|POST /portal/vehicles/{id}/remote-io</code>, <code>POST …/remote-io/cancel</code>.</li><li>Geocercas: <code>GET /portal/geofences/geojson</code>. Compartir: <code>GET /portal/share-links/vehicles</code>.</li><li>Celular como GPS: <code>POST /mobile/telemetry</code> (header <code>x-integration-key</code> según el Swagger; la página Móviles dice que también acepta <code>Bearer</code>), <code>/mobile/telemetry/batch</code>, <code>/mobile/events</code>, <code>/mobile/heartbeat</code>.</li></ul>
+<h2>Prueba real en la app (modo <code>gpscontrol</code>)</h2>
+<ul><li>Activar en <code>.env</code>: <code>EXPO_PUBLIC_API_MODE=gpscontrol</code> y reiniciar <code>npx expo start</code>.</li><li>Login real con el usuario del portal (<code>src/services/api/gpscontrolAdapter.ts</code>); el resto sigue simulado.</li><li>Con la app abierta, el teléfono manda su ubicación cada 15 s a <code>/mobile/telemetry</code> con el token (<code>src/features/gpscontrol/phoneTelemetry.tsx</code>). Renueva el token si vence. ID fijo <code>mob-ios-…</code>/<code>mob-and-…</code>.</li><li>Cuenta → "Prueba con GPSCONTROL" muestra el ID del teléfono, el último envío o el error que respondió el servidor.</li></ul></main></body></html>

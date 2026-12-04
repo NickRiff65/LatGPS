@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Familia · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Familia</h1>
+<p>Ubicación de la familia en el mismo mapa que los vehículos, en <strong>todos los planes</strong>. Detalle completo y decisiones en <a href="../producto/app-2-0.html">App 2.0</a>.</p>
+<h2>Qué incluye</h2>
+<ul><li><strong>Mapa:</strong> integrantes con su color, fila para encontrarlos con un toque y tarjeta con estado, batería y acciones (llamar, cómo llegar, "¿Estás bien?", ver ficha).</li><li><strong>Mi familia</strong> (<code>src/app/family.tsx</code>): integrantes, administradores, invitar y quitar.</li><li><strong>Invitar</strong> (<code>src/app/family-invite.tsx</code>): código de un solo uso, con consentimiento del integrante o de su tutor.</li><li><strong>Unirse</strong> (<code>src/app/join.tsx</code>): "Tengo una invitación familiar" en el login.</li><li><strong>Modo integrante</strong> (<code>src/app/member-home.tsx</code>): comparte su ubicación, responde "¿Estás bien?", usa el SOS.</li><li><strong>Ficha del integrante</strong> (<code>src/app/member/[id].tsx</code>, <code>member-edit.tsx</code>) y <strong>ficha de emergencia</strong> (grupo sanguíneo, alergias, enfermedades, remedios, previsión): <code>src/features/family/EmergencyCardSection.tsx</code>. Solo la ven los administradores, y la familia durante un SOS.</li><li><strong>Mi ficha</strong> del titular: <code>src/app/my-card.tsx</code>.</li><li><strong>Zonas seguras</strong> (casa, colegio, trabajo): ver <a href="geocercas.html">geocercas.md</a>.</li><li><strong>Llegadas esperadas:</strong> aviso si alguien <strong>no</strong> llega a una hora (<code>src/features/family/ArrivalWatchCard.tsx</code>, <code>src/lib/arrivals.ts</code>).</li><li><strong>Avisos:</strong> batería baja, teléfono apagado, entradas y salidas (<code>src/features/family/useFamilyNotices.ts</code>).</li></ul>
+<h2>Ubicación en segundo plano</h2>
+<ul><li><code>src/features/family/locationSharing.ts</code>. Con la app cerrada en un development build o en la tienda; se avisa antes de pedir "Permitir siempre" (aviso destacado que exige Google Play).</li><li>Un menor no puede pausar su ubicación.</li></ul>
+<h2>Datos de prueba</h2>
+<ul><li><code>familia@latgps.cl</code> (Sistema Antirrobo con toda la familia); integrantes <code>diego@</code>, <code>sofia@</code>, <code>tomas@latgps.cl</code>; código de invitación <code>FAM234</code>. Datos en <code>src/mocks/family.ts</code>.</li></ul>
+<h2>Depende del backend</h2>
+<ul><li>Ver <a href="../backend/backend.html">backend</a>, secciones 5 a 7 (quién ve qué, invitaciones, ubicación y avisos).</li></ul></main></body></html>

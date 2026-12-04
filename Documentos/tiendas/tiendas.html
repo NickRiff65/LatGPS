@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fichas de privacidad y revisión: App Store y Google Play · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Fichas de privacidad y revisión: App Store y Google Play</h1>
+<p>Respuestas para copiar en App Store Connect y Play Console, según lo que la app hace hoy (rama <code>claude/charming-antonelli-45d3c5</code>, revisadas el 20-11-2026: mantenciones, vencimientos, notificaciones con botones, widget y Live Activity). Si se agrega analítica, reporte de errores o publicidad, hay que actualizarlas.</p>
+<p>---</p>
+<h2>Apple: App Privacy (App Store Connect → App Privacy)</h2>
+<p><strong>¿Recopilan datos?</strong> Sí. <strong>¿Rastreo (tracking) para publicidad?</strong> No. No hay SDK de publicidad ni analítica, así que <strong>no</strong> hace falta App Tracking Transparency.</p>
+<p>Para cada tipo: *Linked to user* = Sí; *Used for tracking* = No.</p>
+<div class="table"><table><thead><tr><th>Categoría (Apple)</th><th>Tipo</th><th>Propósito</th></tr></thead><tbody><tr><td>Location</td><td>Precise Location</td><td>App Functionality</td></tr><tr><td>Location</td><td>Coarse Location</td><td>App Functionality</td></tr><tr><td>Contact Info</td><td>Name</td><td>App Functionality</td></tr><tr><td>Contact Info</td><td>Email Address</td><td>App Functionality</td></tr><tr><td>Contact Info</td><td>Phone Number</td><td>App Functionality</td></tr><tr><td>Health &amp; Fitness</td><td>Health</td><td>App Functionality (fichas de emergencia: alergias, enfermedades, remedios, grupo sanguíneo)</td></tr><tr><td>Contacts</td><td>Contacts</td><td>App Functionality (solo el contacto que se elige como contacto de emergencia)</td></tr><tr><td>User Content</td><td>Photos or Videos</td><td>App Functionality (foto del vehículo, opcional)</td></tr><tr><td>User Content</td><td>Other User Content</td><td>App Functionality (nombres de vehículos, geocercas, notas, mantenciones y vencimientos)</td></tr><tr><td>Identifiers</td><td>User ID</td><td>App Functionality</td></tr><tr><td>Identifiers</td><td>Device ID</td><td>App Functionality (token de notificaciones push)</td></tr></tbody></table></div>
+<p>No se declara: Financial Info, Browsing History, Purchases, Diagnostics, Usage Data (no hay analítica).</p>
+<p><strong>Search History:</strong> las búsquedas de "¿A dónde vas?" pasan por el servidor solo para responder; los lugares recientes se guardan <strong>solo en el teléfono</strong>. Si el backend guarda las búsquedas (por ejemplo, en registros por más tiempo del necesario), hay que declarar *Search History · App Functionality*. Confirmarlo con backend.</p>
+<p><strong>Widget y Live Activity:</strong> no agregan tipos de datos (muestran en el teléfono lo mismo que la app). Los datos del widget quedan en el grupo de la app (<code>group.com.latgps.app</code>), dentro del teléfono.</p>
+<p><strong>Notas de Apple a revisar:</strong></p>
+<ul><li>Ubicación en segundo plano (<code>isIosBackgroundLocationEnabled</code>): la usan el modo integrante (compartir con la familia con la app cerrada) y la guía de navegación. La revisión puede pedir explicarlo: ver notas abajo.</li><li><code>UIBackgroundModes: audio</code> es para la voz de la guía con la pantalla bloqueada. Explicarlo en las notas.</li><li>Si al subir el build llega un correo de "missing required reason API", declarar en <code>ios.privacyManifests</code>.</li></ul>
+<p>---</p>
+<h2>Google Play: Data safety (Play Console → Contenido de la app → Seguridad de los datos)</h2>
+<p><strong>Preguntas generales</strong></p>
+<ul><li>¿Recopila o comparte datos de usuario de los tipos requeridos? <strong>Sí</strong>.</li><li>¿Todos los datos se cifran en tránsito? <strong>Sí</strong> (HTTPS/WSS obligatorio fuera de desarrollo).</li><li>¿Ofrecen una forma de pedir que se borren los datos? <strong>Sí</strong> → URL: <code>https://latgps.com/eliminar-cuenta</code>.</li><li>Cuentas: la app <strong>no permite crear cuentas</strong>; se crean al contratar ("Inicio de sesión con nombre de usuario y contraseña").</li></ul>
+<p><strong>Datos recopilados</strong> (ninguno se "comparte" con terceros en el sentido de Google: los encargados que procesan por cuenta de LATGPS no cuentan como compartir). Todos: *Recopilado*, *No es opcional* salvo donde se indica, *Procesado de forma efímera* = No.</p>
+<div class="table"><table><thead><tr><th>Tipo (Google)</th><th>Recopilado</th><th>Opcional</th><th>Propósito</th></tr></thead><tbody><tr><td>Ubicación aproximada</td><td>Sí</td><td>No</td><td>Funcionalidad de la app</td></tr><tr><td>Ubicación precisa</td><td>Sí</td><td>No</td><td>Funcionalidad de la app</td></tr><tr><td>Info personal: Nombre</td><td>Sí</td><td>No</td><td>Funcionalidad de la app, Administración de la cuenta</td></tr><tr><td>Info personal: Dirección de correo</td><td>Sí</td><td>No</td><td>Administración de la cuenta, Comunicaciones del desarrollador</td></tr><tr><td>Info personal: Número de teléfono</td><td>Sí</td><td>Sí</td><td>Funcionalidad de la app</td></tr><tr><td>Salud y actividad física: Información de salud</td><td>Sí</td><td>Sí</td><td>Funcionalidad de la app</td></tr><tr><td>Contactos</td><td>Sí</td><td>Sí</td><td>Funcionalidad de la app</td></tr><tr><td>Fotos y videos: Fotos</td><td>Sí</td><td>Sí</td><td>Funcionalidad de la app</td></tr><tr><td>Archivos y docs / Otro contenido del usuario (incluye mantenciones y vencimientos)</td><td>Sí</td><td>Sí</td><td>Funcionalidad de la app</td></tr><tr><td>Identificadores de dispositivo u otros (token push)</td><td>Sí</td><td>Sí</td><td>Funcionalidad de la app</td></tr></tbody></table></div>
+<h3>Ubicación en segundo plano (Google Play: declaración de permisos)</h3>
+<p><code>ACCESS_BACKGROUND_LOCATION</code> está en el manifiesto (expo-location con <code>isAndroidBackgroundLocationEnabled</code>), así que Play Console pide el <strong>formulario de declaración de ubicación en segundo plano</strong> con un <strong>video</strong>:</p>
+<ul><li><strong>Función principal:</strong> compartir la ubicación de un integrante con su familia con la app cerrada (seguridad familiar), y la guía de navegación por voz con la pantalla bloqueada.</li><li><strong>Aviso destacado en la app (ya está):</strong></li><li>Familia: la pantalla "Antes de unirte" dice que se comparte la ubicación "también con la app cerrada" y pide aceptar antes de pedir el permiso.</li><li>Navegación: antes de pedir "Permitir siempre" aparece "Guía con la pantalla bloqueada" con la explicación (<code>src/features/route/backgroundNav.ts</code>).</li><li><strong>Video (30 s):</strong> unirse a una familia con un código → pantalla "Antes de unirte" → aceptar → permiso del sistema "Permitir siempre" → notificación fija "LATGPS comparte tu ubicación". Y en "Cómo llegar": iniciar → aviso → permiso → bloquear la pantalla y oír la indicación.</li><li>Si Google lo rechaza, alternativa: quitar el segundo plano de la navegación y dejarlo solo en familia.</li></ul>
+<p>---</p>
+<h2>Notas para los revisores (en inglés, para ambas tiendas)</h2>
+<p>Crear antes en el <strong>backend real</strong> una cuenta de prueba que no venza, con:</p>
+<ul><li><strong>Sistema Antirrobo</strong> (todas las funciones; si aún no está a la venta, Lite), <strong>2 vehículos</strong> con el simulador moviéndose (uno en marcha, uno detenido).</li><li>Una <strong>familia</strong> con 2 integrantes simulados que se mueven, una zona segura y una ficha de emergencia.</li><li>Términos ya aceptados <strong>no</strong>: que el revisor vea la pantalla de aceptación.</li><li>El corte de corriente debe ir a un equipo de prueba (no a un auto real) o simularse.</li></ul>
+<p>Texto para pegar (cambiar usuario y contraseña):</p>
+<pre><code>LATGPS is a GPS tracking app for customers who have a LATGPS GPS device installed in their vehicle.
+Accounts are created by LATGPS when the service is contracted, so the app has no sign-up.
+
+Demo account:
+  Email: [DEMO EMAIL]
+  Password: [DEMO PASSWORD]
+
+The demo account has two simulated vehicles (one moving) and a family with two simulated members.
+
+What to try:
+1. Accept the Terms and Privacy Policy (shown on first login).
+2. Map tab: tap a vehicle to see its live position, speed and actions. Tap a family member in the row
+   at the bottom of the map to see their location.
+3. "Cómo llegar" (Directions) starts turn-by-turn voice guidance to the vehicle.
+4. "Bloqueo seguro" (engine cut) requires press-and-hold and Face ID or fingerprint. In the demo
+   account it is connected to a test device, not a real car.
+5. SOS (red button in the tab bar): hold to send an alert with the location to the family and
+   emergency contacts. In the demo account no real messages are sent.
+
+Background location: a family member who joins with an invitation code shares their location with
+the family also when the app is closed (family safety). The app explains this before asking for the
+"Always" permission, and the member can see it in a persistent notification (Android) or the blue
+indicator (iOS). Turn-by-turn guidance also uses background location and audio so voice directions
+continue with the screen locked, only during an active trip.
+
+Home screen widget (iOS and Android) and Live Activity (iOS): they show the selected vehicle's status and
+last location, and the next turn during navigation. They need the app to be opened once after login.
+
+Notifications: in "Configurar alertas" (Account &gt; Alert settings), "Probar en mi teléfono" sends a sample
+notification so you can see how alerts arrive, including the action buttons.
+
+Health data: the optional "emergency card" (allergies, conditions, medications, blood type) is only
+visible to family admins and shown to the family during an SOS. It is not used for any other purpose.
+
+Contact: contacto@latgps.com · WhatsApp +56 9 4467 7659</code></pre></main></body></html>

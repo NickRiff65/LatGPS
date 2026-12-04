@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehículo: panel, acciones y corte de corriente · LATGPS</title><style>
+:root{--bg:#fff;--fg:#1D1D1B;--muted:#5f5f5a;--line:#e4e4df;--red:#CA181A;--surface:#f6f6f3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--muted:#a9a9a3;--line:#2c2c2a;--surface:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line)}.bar{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.bar b{color:var(--red);letter-spacing:.04em}.bar a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--red)}ul,ol{padding-left:22px}li{margin:4px 0}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--surface);padding:1px 5px;border-radius:4px}
+pre{background:var(--surface);padding:12px 14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0}
+.table{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{background:var(--surface)}
+tr:last-child td{border-bottom:0}
+</style></head>
+<body><header><div class="bar"><b>LATGPS</b><a href="../Abrir aquí.html">← Índice de documentos</a></div></header>
+<main><h1>Vehículo: panel, acciones y corte de corriente</h1>
+<h2>Hoja del vehículo (sobre el mapa)</h2>
+<ul><li><strong>Peek:</strong> nombre, patente, estado ("En movimiento · 43 km/h", "Detenido · 2 h", "Sin señal · hace 3 h") y dirección.</li><li><strong>Medio y completo:</strong> mantención más urgente (por ejemplo "Cambio de aceite en 480 km"), km y viajes de hoy, última actualización, motor, equipo GPS (alimentación y señal) y las acciones.</li><li><strong>Acciones:</strong> Cómo llegar, Compartir ubicación (enlace que caduca), Recorridos, Corta corriente / Bloqueo seguro, Geocercas y Vista de calle. Íconos bicolor en <code>src/components/DuoIcons.tsx</code>.</li><li><strong>Sin señal del equipo:</strong> tarjeta con desde cuándo no reporta y botón "Avisar a LATGPS por WhatsApp". Nunca se dice "Apagado": el vehículo puede estar en un subterráneo o el equipo sin batería.</li><li><strong>Foto del vehículo</strong> (opcional) desde el botón de cámara.</li></ul>
+<p>Archivos: <code>src/features/map/VehicleSheet.tsx</code>, <code>src/features/map/actions.ts</code>, <code>src/lib/format.ts</code> (<code>vehicleState</code>, <code>stateLabel</code>, <code>OFFLINE_LABEL</code>), <code>src/app/vehicle/[id].tsx</code> (editar nombre, color, tipo y foto), <code>src/app/vehicles.tsx</code> (lista).</p>
+<h2>Corte de corriente / Bloqueo seguro</h2>
+<ul><li>En los planes <strong>Lite</strong> ("Corta corriente") y <strong>Sistema Antirrobo</strong> ("Bloqueo seguro").</li><li>Se activa <strong>manteniendo presionado 2 segundos</strong> y luego pide <strong>PIN o Face ID / huella</strong> (uno de los dos).</li><li>Es una acción crítica: <strong>no se quita el mantener presionado</strong>.</li><li>El PIN del corte se configura en <code>src/app/engine-pin.tsx</code> (<code>src/lib/enginePin.ts</code>).</li></ul>
+<p>Archivos: <code>src/app/engine-cut.tsx</code>, <code>src/components/HoldToConfirm.tsx</code>, <code>src/features/auth/biometrics.ts</code>.</p>
+<h2>Tipos y colores</h2>
+<ul><li>Tipos de carrocería y colores en <code>src/lib/vehicles.ts</code> (Rojo, Grafito, Azul, Verde, Amarillo, Café).</li><li>Los <strong>GPS portátiles</strong> (remolques, maquinaria) usan el plan Seguimiento Activo y no tienen corte de corriente.</li></ul>
+<h2>Depende del backend</h2>
+<ul><li><code>POST /vehicles/:id/engine/commands</code> (con <code>pin</code> si la clave está activa) y el estado en <code>/vehicles/:id/engine</code>. Ver <a href="../backend/backend.html">backend</a>.</li></ul></main></body></html>
